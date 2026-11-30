@@ -1,0 +1,38 @@
+{
+  "_ghi_chu": "Hồ sơ giọng đọc. Nhân vật tham chiếu giọng bằng id ở đây. Giọng chạy bằng edge-tts (dịch vụ online của Microsoft — văn bản bị GỬI RA ngoài). rate/pitch dạng edge-tts: '-10%', '-4Hz'. pause = mili giây chèn SAU câu kết thúc bằng dấu tương ứng; beat = chèn khi đổi nhịp.",
+  "default": "ke-chuyen-tram",
+  "profiles": {
+    "ke-chuyen-tram": {
+      "mo_ta": "Người kể nam trầm, chậm, kể chuyện đêm khuya (mặc định cho phong cách Bin: câu cụt, nhiều khoảng lặng).",
+      "engine": "edge-tts",
+      "voice": "vi-VN-NamMinhNeural",
+      "rate": "-12%",
+      "pitch": "-4Hz",
+      "volume": "+0%",
+      "pause": { ".": 520, ",": 220, "…": 700, "?": 560, "!": 480, ":": 300 },
+      "beat": { "hook": 900, "world": 500, "stake": 650, "incident": 700, "clock": 350, "twist": 1000, "moral": 800, "bookend": 0 },
+      "nhip": { "hook": { "rate": "-18%", "pitch": "-6Hz" }, "clock": { "rate": "-6%", "pitch": "-2Hz" }, "twist": { "rate": "-16%" }, "moral": { "rate": "-20%", "pitch": "-5Hz" }, "bookend": { "rate": "-20%", "pitch": "-6Hz" } }
+    },
+    "ke-chuyen-nu": {
+      "mo_ta": "Người kể nữ ấm, nhẹ, hợp truyện trẻ em / buồn-ngọt.",
+      "engine": "edge-tts",
+      "voice": "vi-VN-HoaiMyNeural",
+      "rate": "-10%",
+      "pitch": "-2Hz",
+      "volume": "+0%",
+      "pause": { ".": 480, ",": 200, "…": 650, "?": 520, "!": 450, ":": 280 },
+      "beat": { "hook": 850, "world": 450, "stake": 600, "incident": 650, "clock": 320, "twist": 950, "moral": 750, "bookend": 0 },
+      "nhip": { "hook": { "rate": "-16%" }, "clock": { "rate": "-4%" }, "twist": { "rate": "-14%" }, "moral": { "rate": "-18%", "pitch": "-4Hz" }, "bookend": { "rate": "-18%" } }
+    },
+    "tre-con": {
+      "mo_ta": "Giọng trẻ/nhẹ cho thoại nhân vật nhỏ (dùng HoaiMy cao hơn). Chỉ dùng cho câu thoại trực tiếp.",
+      "engine": "edge-tts",
+      "voice": "vi-VN-HoaiMyNeural",
+      "rate": "+4%",
+      "pitch": "+14Hz",
+      "volume": "+0%",
+      "pause": { ".": 380, ",": 160, "…": 500, "?": 420, "!": 360, ":": 220 },
+      "beat": {}
+    }
+  }
+}

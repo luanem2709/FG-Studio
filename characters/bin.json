@@ -1,0 +1,29 @@
+{
+  "id": "bin",
+  "ten": "Bin",
+  "vai": "chinh",
+  "tuoi": 12,
+  "kieu": "plush",
+  "khoa": true,
+  "dang": {
+    "da": "#f3f6fa",
+    "ao": "#17171c",
+    "tay_ao": "#17171c",
+    "quan": "#17171c",
+    "giay": "#ffffff",
+    "toc": "messy",
+    "mau_toc": "#101014",
+    "phu_kien": ["vuong-mien-xanh", "canh-xam", "tim-bay"],
+    "mo_ta_ngan": "đầu to tròn thân nhỏ; tóc đen rối nhiều chùm nhọn; vương miện xanh nghiêng trái; cánh xám nhỏ sau lưng; tim xanh bay quanh; má ửng xanh, mắt đen có điểm sáng"
+  },
+  "bien_the": {
+    "vest": { "ao": "#2b2f3a", "tay_ao": "#2b2f3a", "quan": "#20232b", "ca_vat": "#c0392b", "co": "#ffffff", "ghi_chu": "đổi vai, cùng một người" }
+  },
+  "mat": { "binh_thuong": "flat", "mong_doi": "smile", "that_vong": "sad", "kiet_suc": "tired", "soc": "shock", "nhech": "smirk" },
+  "giong": "ke-chuyen-nu",
+  "tinh_cach": ["ngay-tho", "can-trong", "chiu-dung"],
+  "cach_noi": "câu cụt, hay im lặng trước khi nói điều quan trọng",
+  "cau_cua_mieng": null,
+  "quan_he": { "me": "con", "sinh-vien": "người cùng làm" },
+  "nguon": "avatar Roblox của người dùng (user 175667930): Mini Plush, Messy Manhwa hair, vương miện xanh, cánh, tim"
+}

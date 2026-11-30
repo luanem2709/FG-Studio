@@ -1,0 +1,14 @@
+{
+  "title": "Mẫu thử cấu trúc + giọng (truyện gốc để thử công cụ, không lấy từ kênh nào)",
+  "giong": "ke-chuyen-nu",
+  "beats": [
+    { "k": "hook", "text": "Ở thị trấn này, ai nói dối sẽ mất tiếng nói. Chỉ một lời thôi, sáng hôm sau họ sẽ im lặng suốt đời." },
+    { "k": "world", "text": "Vì thế người ta nói rất chậm. Chợ treo bảng giá thay cho tiếng rao. Trẻ con học viết trước khi học hát. Đám cưới thề bằng cách nắm tay, không bằng lời." },
+    { "k": "stake", "who": "bin", "text": "Tôi là Bin, mười hai tuổi. Em gái tôi, Su, chín tuổi, đã không nói câu nào từ năm bốn tuổi. Mọi người bảo Su từng nói dối. Tôi không tin. Su là đứa duy nhất đưa ô cho tôi khi trời mưa, mà không cần nói gì. Dưới gầm cầu thang nhà tôi có một chiếc bình sứ vỡ dán lại. Mẹ cấm ai nhắc tới nó." },
+    { "k": "incident", "who": "bin", "text": "Một chiều cô giáo hỏi: ai làm rơi con diều của lớp? Là tôi. Nhưng cả lớp đang nhìn, và tôi buột miệng: không phải em. Câu nói rơi xuống lớp học như một viên đá rơi xuống giếng." },
+    { "k": "clock", "who": "bin", "text": "Đêm đó tôi nằm nhìn đồng hồ. Mười giờ, cổ họng tôi nóng lên. Mười hai giờ, tôi thử ho. Ba giờ sáng, tôi nhắm mắt. Rồi tôi mở mắt ra. Tôi vẫn nói được. Bên giường có tiếng thở. Là Su." },
+    { "k": "twist", "who": "bin", "text": "Su đưa cho tôi một tờ giấy gấp tư. Em viết: năm bốn tuổi, anh làm vỡ cái bình và nói không phải con. Em đứng ra nói: là em. Em biết đó là nói dối. Tờ giấy còn một dòng nữa: em không hối hận. Hóa ra thị trấn không lấy tiếng của người nói dối. Thị trấn lấy tiếng của người nói dối để người khác được nói thật." },
+    { "k": "moral", "text": "Su viết thêm: nói thật mất một lời, còn nói dối vì người mình thương thì mất cả tiếng." },
+    { "k": "bookend", "text": "Ở thị trấn này, ai nói dối sẽ mất tiếng nói. Nhưng tôi biết có một người đã đánh đổi tiếng nói của mình để tôi được nói thật." }
+  ]
+}

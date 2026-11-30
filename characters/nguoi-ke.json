@@ -1,0 +1,17 @@
+{
+  "id": "nguoi-ke",
+  "ten": "Người kể (không lên hình)",
+  "vai": "nguoi-ke",
+  "tuoi": 0,
+  "kieu": "none",
+  "khoa": false,
+  "dang": { "da": "#000000", "ao": "#000000", "tay_ao": "#000000", "quan": "#000000", "giay": "#000000", "toc": "short", "mau_toc": "#000000", "phu_kien": [] },
+  "bien_the": {},
+  "mat": {},
+  "giong": "ke-chuyen-tram",
+  "tinh_cach": ["binh-tinh", "tram"],
+  "cach_noi": "kể ngôi thứ nhất theo nhân vật chính, câu cụt, nhiều khoảng lặng; không bình luận ngoài truyện",
+  "cau_cua_mieng": null,
+  "quan_he": {},
+  "nguon": "giọng dẫn chuyện của kênh; đổi sang ke-chuyen-nu cho truyện có nhân vật chính là trẻ em"
+}

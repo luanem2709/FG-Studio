@@ -1,0 +1,17 @@
+{
+  "id": "sinh-vien",
+  "ten": "Cậu sinh viên",
+  "vai": "phu",
+  "tuoi": 20,
+  "kieu": "blocky",
+  "khoa": true,
+  "dang": { "da": "#e8bd96", "ao": "#3fa563", "tay_ao": "#3fa563", "quan": "#3b3f4a", "giay": "#ffffff", "toc": "short", "mau_toc": "#201814", "phu_kien": ["ba-lo"], "ba_lo": "#e8a33b" },
+  "bien_the": {},
+  "mat": { "binh_thuong": "flat", "vui": "smile", "so": "shock" },
+  "giong": "tre-con",
+  "tinh_cach": ["hang-hai", "de-tin"],
+  "cach_noi": "nói nhanh, hay hỏi xin phép",
+  "cau_cua_mieng": null,
+  "quan_he": { "bin": "người cùng làm" },
+  "nguon": "dựng từ clip mẫu freelancer-8"
+}

@@ -1,0 +1,10 @@
+{
+  "_ghi_chu": "Mục lục ngắn của dàn nhân vật — Chỉ cần đọc file này để nhớ ai là ai. Chi tiết ở characters/<id>.json. Cấu trúc: xem _schema.md.",
+  "nhan_vat": [
+    { "id": "bin", "ten": "Bin", "vai": "chinh", "kieu": "plush", "giong": "ke-chuyen-nu", "khoa": true, "ghi_chu": "nhân vật chính theo avatar Roblox của người dùng (plush đầu to, vương miện xanh, cánh)" },
+    { "id": "me", "ten": "Mẹ", "vai": "phu", "kieu": "blocky", "giong": "ke-chuyen-nu", "khoa": true, "ghi_chu": "búi tóc, áo hồng" },
+    { "id": "sinh-vien", "ten": "Cậu sinh viên", "vai": "phu", "kieu": "blocky", "giong": "tre-con", "khoa": true, "ghi_chu": "áo xanh lá, ba lô cam" },
+    { "id": "dam-dong", "ten": "Đám đông / khách", "vai": "dam-dong", "kieu": "blocky", "giong": "ke-chuyen-tram", "khoa": true, "ghi_chu": "12 màu áo, 3 màu da; sinh tự động theo số lượng" },
+    { "id": "nguoi-ke", "ten": "Người kể (không lên hình)", "vai": "nguoi-ke", "kieu": "none", "giong": "ke-chuyen-tram", "khoa": false, "ghi_chu": "giọng dẫn chuyện mặc định — đổi sang ke-chuyen-nu cho truyện trẻ em" }
+  ]
+}

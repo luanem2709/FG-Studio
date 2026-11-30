@@ -1,0 +1,17 @@
+{
+  "id": "me",
+  "ten": "Mẹ",
+  "vai": "phu",
+  "tuoi": 45,
+  "kieu": "blocky",
+  "khoa": true,
+  "dang": { "da": "#e0ae86", "ao": "#e58aa6", "tay_ao": "#e58aa6", "quan": "#5a4a6e", "giay": "#3a3a46", "toc": "bun", "mau_toc": "#2a2020", "phu_kien": [] },
+  "bien_the": {},
+  "mat": { "binh_thuong": "flat", "vui": "smile", "buon": "sad", "lo": "sad" },
+  "giong": "ke-chuyen-nu",
+  "tinh_cach": ["lang-le", "thuong-con"],
+  "cach_noi": "ít lời, thương bằng hành động (hộp cơm còn ấm)",
+  "cau_cua_mieng": null,
+  "quan_he": { "bin": "mẹ của Bin" },
+  "nguon": "dựng từ clip mẫu freelancer-8"
+}
