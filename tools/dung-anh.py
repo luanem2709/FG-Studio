@@ -5,6 +5,7 @@
 
 Đầu vào : <dự án>/script.json (beats → các hồi), <dự án>/canh.json (phân cảnh), <dự án>/hinh/*.png,
           <dự án>/giong-noi/audio/cNN.mp3|wav|m4a (giọng bạn tự tạo, đặt theo mã câu c01…; thiếu thì ước lượng thời lượng theo chữ và video chạy KHÔNG có giọng)
+Chữ: phụ đề cụm 1–3 từ nảy lên ở 2/3 khung hình (từ khoá `tu_khoa` tô đỏ), nhãn chữ đỏ nghiêng đầu hồi. Chuyển động: lia/zoom, rung tay, phóng vào cảnh, nháy trắng khi cắt, đường tốc độ, emote nảy (khai báo trong canh.json).
 Đầu ra  : mp4 H.264 + AAC 1080x1920 30 fps, <dự án>/out/timeline.json (mốc từng câu/cảnh)
 Không gửi gì ra ngoài: chạy hoàn toàn trên máy (Pillow + numpy + ffmpeg).
 """
@@ -108,34 +109,103 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
-def text_layer(text, size, fill, width=900, stroke=10, line_gap=1.12):
+def font(size):
+    return ImageFont.truetype(FONT, size)
+
+
+def hexrgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+RED = (255, 52, 52)
+
+
+def words_layer(words, size=88, stroke=13, gap=0.28):
+    """Một dòng chữ viền đen; mỗi từ có màu riêng (words = [(chữ, màu)])."""
     fnt = font(size)
-    probe_img = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
-    lines = wrap(probe_img, text, fnt, width)
-    lh = int(size * line_gap)
-    img = Image.new("RGBA", (width + 2 * stroke + 20, lh * len(lines) + 2 * stroke + 10), (0, 0, 0, 0))
+    d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    sp = d0.textlength(" ", font=fnt) * (1 + gap - 0.28)
+    widths = [d0.textlength(w, font=fnt) for w, _ in words]
+    total = sum(widths) + sp * (len(words) - 1)
+    img = Image.new("RGBA", (int(total) + 2 * stroke + 24, int(size * 1.3) + 2 * stroke), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    for i, ln in enumerate(lines):
-        tw = d.textlength(ln, font=fnt)
-        x = (img.width - tw) / 2
-        y = stroke + 5 + i * lh
-        d.text((x, y), ln, font=fnt, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+    x = stroke + 12
+    for (w, col), ww in zip(words, widths):
+        d.text((x, stroke), w, font=fnt, fill=col, stroke_width=stroke, stroke_fill=(0, 0, 0))
+        x += ww + sp
     return img
 
 
+def label_layer(text, width=900):
+    """Chữ nhãn trong cảnh: đỏ, viền đen dày, bóng đổ, nghiêng nhẹ (như 'CẮM DAO KÉO' của kênh mẫu)."""
+    size = 104 if len(text) <= 24 else 88 if len(text) <= 34 else 76
+    stroke = 14
+    fnt = font(size)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    lines, cur = [], ""
+    for w in text.split(" "):
+        t = (cur + " " + w).strip()
+        if d0.textlength(t, font=fnt) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    lh = int(size * 1.08)
+    img = Image.new("RGBA", (width + 80, lh * len(lines) + 60), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, ln in enumerate(lines):
+        tw = d.textlength(ln, font=fnt)
+        x, y = (img.width - tw) / 2, 20 + i * lh
+        d.text((x + 8, y + 10), ln, font=fnt, fill=(0, 0, 0, 200), stroke_width=stroke, stroke_fill=(0, 0, 0, 200))
+        d.text((x, y), ln, font=fnt, fill=RED, stroke_width=stroke, stroke_fill=(255, 255, 255))
+        d.text((x, y), ln, font=fnt, fill=RED, stroke_width=0)
+    return img.rotate(-3, resample=Image.BICUBIC, expand=True)
+
+
+def emote_layer(ch, color):
+    fnt = font(190)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = d0.textlength(ch, font=fnt)
+    img = Image.new("RGBA", (int(tw) + 70, 300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((35, 20), ch, font=fnt, fill=hexrgb(color), stroke_width=16, stroke_fill=(0, 0, 0))
+    return img.rotate(8, resample=Image.BICUBIC, expand=True)
+
+
+def speed_layers(n=4, seed=7):
+    """Vài khung 'đường tốc độ' tỏa từ giữa ra (lật qua lại để rung)."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(n):
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        cx, cy = W / 2, H * 0.42
+        for _ in range(90):
+            ang = rng.uniform(0, 2 * math.pi)
+            r0, r1 = rng.uniform(0.45, 0.7) * W, 1.6 * W
+            w = rng.uniform(0.004, 0.016)
+            a1, a2 = ang - w, ang + w
+            pts = [(cx + r0 * math.cos(ang), cy + r0 * math.sin(ang) * 1.2), (cx + r1 * math.cos(a1), cy + r1 * math.sin(a1) * 1.2), (cx + r1 * math.cos(a2), cy + r1 * math.sin(a2) * 1.2)]
+            d.polygon(pts, fill=(255, 255, 255, int(rng.uniform(70, 170))))
+        out.append(img)
+    return out
+
+
 class Plate:
-    """Một ảnh nguồn đã cắt vùng + dữ liệu để dựng khung theo zoom."""
+    """Một ảnh nguồn đã cắt vùng + dựng khung theo zoom/lia máy/rung."""
 
     def __init__(self, project, sh):
         im = Image.open(os.path.join(project, "hinh", sh["anh"])).convert("RGB")
         x0, y0, x1, y1 = sh["vung"]
         self.reg = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
         self.mode = sh.get("mode", "cover")
-        self.tam = sh.get("tam", [0.5, 0.5])
+        tam = sh.get("tam", [0.5, 0.5])
+        self.tam = tam if isinstance(tam[0], list) else [tam, tam]  # [điểm đầu, điểm cuối] — lia máy
         if self.mode == "fit":
-            bg = self.cover_window(1.0, (0.5, 0.5))
-            self.bg = self.reg.resize((W, H), Image.BILINEAR, box=bg).filter(ImageFilter.GaussianBlur(28))
-            self.bg = Image.eval(self.bg, lambda v: int(v * 0.55))
+            avg = self.reg.resize((1, 1), Image.BOX).getpixel((0, 0))  # nền = màu trung bình, tối đi (không soi gương ảnh chính)
+            self.bg = Image.new("RGB", (W, H), tuple(int(v * 0.45) for v in avg))
 
     def cover_window(self, z, tam):
         rw, rh = self.reg.size
@@ -149,13 +219,15 @@ class Plate:
         t = min(max(cy - h / 2, 0), rh - h)
         return (l, t, l + w, t + h)
 
-    def frame(self, z):
+    def frame(self, z, u, shake=(0.0, 0.0)):
+        a, b = self.tam
+        tam = (a[0] + (b[0] - a[0]) * u + shake[0], a[1] + (b[1] - a[1]) * u + shake[1])
         if self.mode == "cover":
-            return self.reg.resize((W, H), Image.BILINEAR, box=self.cover_window(z, self.tam))
+            return self.reg.resize((W, H), Image.BILINEAR, box=self.cover_window(z, tam))
         rw, rh = self.reg.size
         w, h = rw / z, rh / z
-        l = min(max(self.tam[0] * rw - w / 2, 0), rw - w)
-        t = min(max(self.tam[1] * rh - h / 2, 0), rh - h)
+        l = min(max(tam[0] * rw - w / 2, 0), rw - w)
+        t = min(max(tam[1] * rh - h / 2, 0), rh - h)
         fh = max(1, round(h * W / w))
         fg = self.reg.resize((W, fh), Image.BILINEAR, box=(l, t, l + w, t + h))
         out = self.bg.copy()
@@ -167,43 +239,110 @@ def ease(u):
     return 1 - (1 - u) ** 2
 
 
+def norm(w):
+    return re.sub(r"[^\w]", "", w.lower())
+
+
+def chunk_sentence(s, keys):
+    """Chia câu thành cụm 1–3 từ (như phụ đề kênh viral), mốc thời gian theo độ dài từ; từ khoá tô đỏ."""
+    words = s["text"].split()
+    lens = [len(norm(w)) + 2 for w in words]
+    tot = sum(lens)
+    starts, acc = [], 0.0
+    for l in lens:
+        starts.append(s["start"] + s["dur"] * acc / tot)
+        acc += l
+    toks = [norm(w) for w in words]
+    hot = [False] * len(words)
+    for k in keys:
+        kt = [norm(x) for x in k.split()]
+        for i in range(len(toks) - len(kt) + 1):
+            if toks[i:i + len(kt)] == kt:
+                for j in range(i, i + len(kt)):
+                    hot[j] = True
+    chunks, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        text_len = sum(len(words[j]) for j in cur) + len(cur) - 1
+        end_punct = bool(re.search(r"[,.:;?!…]$", w))
+        if len(cur) >= 3 or text_len >= 17 or end_punct or i == len(words) - 1:
+            chunks.append(cur)
+            cur = []
+    out = []
+    for ci, idxs in enumerate(chunks):
+        t0 = starts[idxs[0]]
+        t1 = starts[chunks[ci + 1][0]] if ci + 1 < len(chunks) else s["start"] + s["dur"] + 0.25
+        parts = [(re.sub(r"[.,:;]+$", "", words[j]), RED if hot[j] else WHITE) for j in idxs]
+        out.append({"t0": t0, "t1": t1, "words": parts})
+    return out
+
+
+def make_layers(shots, sents, canh):
+    keys = [k.lower() for k in canh.get("tu_khoa", [])]
+    layers = {"sub": [], "chu": {}, "emote": {}, "speed": speed_layers()}
+    for s in sents:
+        for ch in chunk_sentence(s, keys):
+            layers["sub"].append({**ch, "img": words_layer(ch["words"])})
+    layers["sub"].sort(key=lambda c: c["t0"])
+    for i, sh in enumerate(shots):
+        if sh.get("chu"):
+            layers["chu"][i] = label_layer(sh["chu"])
+        if sh.get("emote"):
+            layers["emote"][i] = emote_layer(sh["emote"]["ky_tu"], sh["emote"].get("mau", "#ffd400"))
+    return layers
+
+
+def pop(dt, dur=0.18, over=1.18):
+    """Hệ số phóng 0→over→1 khi xuất hiện."""
+    if dt >= dur * 1.8:
+        return 1.0
+    if dt < dur:
+        return over * ease(max(0.0, dt) / dur)
+    return over + (1 - over) * ((dt - dur) / (dur * 0.8))
+
+
+def paste_scaled(img, lay, cx, cy, k):
+    if k <= 0.02:
+        return
+    if abs(k - 1) > 0.01:
+        lay = lay.resize((max(1, int(lay.width * k)), max(1, int(lay.height * k))), Image.BILINEAR)
+    img.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
+
+
 def render_state(shots, plates, sents, layers, t):
     sh = next((s for s in shots if s["start"] <= t < s["end"]), shots[-1])
     idx = shots.index(sh)
-    u = (t - sh["start"]) / max(0.001, sh["end"] - sh["start"])
+    dt = t - sh["start"]
+    u = dt / max(0.001, sh["end"] - sh["start"])
     z0, z1 = sh.get("zoom", [1.0, 1.15])
     z = z0 + (z1 - z0) * ease(min(1.0, max(0.0, u)))
+    amp = 0.004
     cur = next((s for s in sh["sents"] if s["start"] - 0.05 <= t < s["start"] + s["dur"] + GAP), None)
     if cur:
-        dt = t - cur["start"]
-        if 0 <= dt < 0.25:
-            z *= 1 + 0.06 * (1 - dt / 0.25) ** 2  # punch-in mỗi câu
-    img = plates[idx].frame(z)
-    if "chu" in sh and u < 1.0 and layers["chu"].get(idx):
-        lay = layers["chu"][idx]
-        img.paste(lay, ((W - lay.width) // 2, 230), lay)
-    if cur:
-        lay = layers["sub"][cur["id"]]
-        dt = max(0.0, t - cur["start"])
-        if dt < 0.14:  # hiện bật ra
-            k = 0.85 + 0.15 * (dt / 0.14)
-            lay = lay.resize((max(1, int(lay.width * k)), max(1, int(lay.height * k))), Image.BILINEAR)
-        img.paste(lay, ((W - lay.width) // 2, 1180 - lay.height // 2), lay)
+        d = t - cur["start"]
+        if 0 <= d < 0.25:
+            z *= 1 + 0.06 * (1 - d / 0.25) ** 2  # punch-in mỗi câu
+            amp += 0.006 * (1 - d / 0.25)
+    if idx > 0:
+        z *= 1 + 0.10 * math.exp(-dt / 0.12)  # vào cảnh: phóng rồi co lại
+        amp += 0.012 * math.exp(-dt / 0.18)
+    shake = (amp * (math.sin(t * 23.0) + 0.6 * math.sin(t * 37.0 + 1)), amp * (math.sin(t * 19.0 + 2) + 0.6 * math.sin(t * 31.0)))
+    img = plates[idx].frame(z, ease(min(1.0, max(0.0, u))), shake)
+    if "speed" in sh.get("hieu_ung", []) and dt < 1.6:
+        img.paste(layers["speed"][int(t * 14) % len(layers["speed"])], (0, 0), layers["speed"][int(t * 14) % len(layers["speed"])])
+    if idx > 0 and dt < 0.12:  # nháy trắng khi cắt
+        img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.55 * (1 - dt / 0.12))
+    if idx in layers["chu"] and dt < 3.2:
+        k = pop(dt, 0.2, 1.22) * (1 if dt < 2.8 else max(0.0, 1 - (dt - 2.8) / 0.4))
+        paste_scaled(img, layers["chu"][idx], W / 2, 520 + 8 * math.sin(t * 6), k)
+    if idx in layers["emote"] and dt > 0.35:
+        ex, ey = sh["emote"].get("vi_tri", [0.75, 0.3])
+        k = pop(dt - 0.35, 0.18, 1.3) * (1 + 0.06 * math.sin(t * 13))
+        paste_scaled(img, layers["emote"][idx], ex * W, ey * H, k)
+    ch = next((c for c in layers["sub"] if c["t0"] <= t < c["t1"]), None)
+    if ch:
+        paste_scaled(img, ch["img"], W / 2, 1320, pop(t - ch["t0"], 0.12, 1.12))
     return img
-
-
-def make_layers(shots, sents):
-    layers = {"sub": {}, "chu": {}}
-    first = {}
-    for s in sents:
-        first.setdefault(s["hoi"], s["id"])
-    for s in sents:
-        fill = YELLOW if first[s["hoi"]] == s["id"] else WHITE
-        layers["sub"][s["id"]] = text_layer(s["text"], 66, fill)
-    for i, sh in enumerate(shots):
-        if sh.get("chu"):
-            layers["chu"][i] = text_layer(sh["chu"], 92, YELLOW, width=940, stroke=12, line_gap=1.08)
-    return layers
 
 
 def sfx_inputs(canh, shots):
@@ -268,7 +407,7 @@ def main():
     sents, total = build_timeline(script, project)
     shots = build_shots(canh, sents, total)
     plates = [Plate(project, sh) for sh in shots]
-    layers = make_layers(shots, sents)
+    layers = make_layers(shots, sents, canh)
     out_dir = os.path.join(project, "out")
     os.makedirs(out_dir, exist_ok=True)
     real = sum(1 for s in sents if s["file"])
