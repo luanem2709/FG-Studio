@@ -16,3 +16,6 @@ engine/*/voice/
 .claude/
 CLAUDE.md
 .local/
+projects/*/hinh/
+projects/*/out/
+projects/*/giong-noi/audio/

@@ -4,6 +4,7 @@
 - Công thức kể chuyện đo từ kênh mẫu + bộ lint cấu trúc (`tools/script-lint.mjs`, có test).
 - Character bible (schema, 5 nhân vật, bộ kiểm `tools/check-bible.mjs`, có test).
 - Giọng đọc theo câu có nhịp/khoảng lặng/cache (`tools/voice.py`) + hồ sơ giọng + từ điển phát âm.
+- Dựng video dọc từ ảnh tĩnh (`tools/dung-anh.py`): phân cảnh `canh.json`, zoom punch-in, phụ đề giữa màn hình, SFX; chạy cho "Luật kỳ quặc".
 - Engine dựng clip `freelancer-8` (three.js + Chrome + ffmpeg): xem thử ảnh và video đầy đủ.
 - 5 hướng dẫn quy trình riêng: `viet-kich-ban`, `nhan-vat`, `giong-doc`, `goc-may`, `dung-clip` (thư mục `huong-dan/`).
 

@@ -1,0 +1,39 @@
+{
+  "id": "sep",
+  "ten": "Sếp",
+  "vai": "phu",
+  "tuoi": 55,
+  "kieu": "blocky",
+  "khoa": true,
+  "dang": {
+    "da": "#e9b98c",
+    "ao": "#1f3a8a",
+    "tay_ao": "#1f3a8a",
+    "quan": "#1f3a8a",
+    "giay": "#111111",
+    "toc": "short",
+    "mau_toc": "#9a9a9a",
+    "phu_kien": [
+      "ca-vat-do",
+      "bang-ten-boss"
+    ]
+  },
+  "bien_the": {},
+  "mat": {
+    "binh_thuong": "flat",
+    "cuoi": "smile",
+    "soc": "shock",
+    "lo": "sad"
+  },
+  "giong": "ke-chuyen-tram",
+  "tinh_cach": [
+    "nghiem",
+    "kho-tinh"
+  ],
+  "cach_noi": "giọng trầm, câu ngắn, hay khoanh tay",
+  "cau_cua_mieng": null,
+  "quan_he": {
+    "minh": "nhân viên"
+  },
+  "nguon": "ảnh hinh/sep-khoanh-tay.png: tóc bạc, vest xanh đậm, cà vạt đỏ"
+}

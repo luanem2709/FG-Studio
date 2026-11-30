@@ -1,0 +1,40 @@
+{
+  "id": "chi-gai",
+  "ten": "Chị gái Minh (trưởng ban)",
+  "vai": "phu",
+  "tuoi": 32,
+  "kieu": "blocky",
+  "khoa": true,
+  "dang": {
+    "da": "#e9b98c",
+    "ao": "#1f2f6a",
+    "tay_ao": "#1f2f6a",
+    "quan": "#1f2f6a",
+    "giay": "#111111",
+    "toc": "long",
+    "mau_toc": "#111111",
+    "phu_kien": [
+      "mu-kepi",
+      "huy-hieu",
+      "toc-duoi-ngua"
+    ]
+  },
+  "bien_the": {},
+  "mat": {
+    "binh_thuong": "flat",
+    "cuoi": "smile",
+    "soc": "shock",
+    "lo": "sad"
+  },
+  "giong": "ke-chuyen-nu",
+  "tinh_cach": [
+    "bat-ngo",
+    "tinh-quai"
+  ],
+  "cach_noi": "giọng chắc, hơi đùa, cú quay xe",
+  "cau_cua_mieng": null,
+  "quan_he": {
+    "minh": "em ruột"
+  },
+  "nguon": "ảnh hinh/thanh-tra-bang.png và thanh-tra-lo-mat.png: đồng phục xanh đậm, tóc buộc đuôi ngựa, mũ kepi"
+}

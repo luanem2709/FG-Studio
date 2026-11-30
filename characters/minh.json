@@ -1,0 +1,41 @@
+{
+  "id": "minh",
+  "ten": "Minh",
+  "vai": "chinh",
+  "tuoi": 26,
+  "kieu": "blocky",
+  "khoa": true,
+  "dang": {
+    "da": "#e9b98c",
+    "ao": "#ffffff",
+    "tay_ao": "#ffffff",
+    "quan": "#3a3d46",
+    "giay": "#1a1a1a",
+    "toc": "short",
+    "mau_toc": "#111111",
+    "phu_kien": [
+      "ca-vat-xanh",
+      "the-ten-minh",
+      "dien-thoai"
+    ]
+  },
+  "bien_the": {},
+  "mat": {
+    "binh_thuong": "flat",
+    "cuoi": "smile",
+    "soc": "shock",
+    "lo": "sad"
+  },
+  "giong": "ke-chuyen-tram",
+  "tinh_cach": [
+    "hai-huoc",
+    "de-hoang"
+  ],
+  "cach_noi": "nói nhanh, hay cãi lại bằng câu đùa",
+  "cau_cua_mieng": null,
+  "quan_he": {
+    "chi-gai": "em ruột",
+    "sep": "cấp trên"
+  },
+  "nguon": "ảnh bảng nhân vật Minh (hinh/minh-bang-nhan-vat.png): áo sơ mi trắng, cà vạt xanh, thẻ tên MINH, quần xám đậm, tóc đen ngắn"
+}

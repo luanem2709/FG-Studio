@@ -1,0 +1,25 @@
+{
+  "_ghi_chu": "Phân cảnh dựng từ ảnh. hoi = số hồi (thứ tự beat trong script.json); cau = [từ, đến] câu trong hồi (đánh số từ 1, xem giong-noi.csv); anh = file trong hinh/; vung = [x0,y0,x1,y1] phần ảnh được dùng (0..1; cắt bỏ viền trắng và vùng logo ở góc dưới phải); mode = cover (phủ kín khung dọc) | fit (vừa chiều rộng, nền mờ); tam = điểm lấy nét [x,y]; zoom = [đầu,cuối]; chu = chữ lớn trên đầu hồi.",
+  "fps": 30,
+  "shots": [
+    { "hoi": 1, "cau": [1, 1], "anh": "minh-soc.png", "vung": [0, 0.22, 1, 0.87], "mode": "cover", "tam": [0.5, 0.45], "zoom": [1.0, 1.2], "chu": "CƯỜI QUÁ TO = BỊ PHẠT?" },
+    { "hoi": 2, "cau": [1, 3], "anh": "keo-heo.png", "vung": [0, 0, 1, 0.5], "mode": "fit", "tam": [0.5, 0.5], "zoom": [1.0, 1.15], "chu": "LUẬT KỲ QUẶC" },
+    { "hoi": 2, "cau": [4, 6], "anh": "keo-heo.png", "vung": [0, 0.5, 1, 0.87], "mode": "fit", "tam": [0.5, 0.5], "zoom": [1.0, 1.15] },
+    { "hoi": 3, "cau": [1, 2], "anh": "thang-may.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.45, 0.45], "zoom": [1.0, 1.2], "chu": "BIẾN CỐ 1: CƯỜI TRƯỚC 9 GIỜ" },
+    { "hoi": 3, "cau": [3, 5], "anh": "bao-ve.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.5, 0.45], "zoom": [1.0, 1.2] },
+    { "hoi": 4, "cau": [1, 2], "anh": "sep-wifi.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.6, 0.45], "zoom": [1.0, 1.25], "chu": "BIẾN CỐ 2: WIFI NAPOLEON" },
+    { "hoi": 4, "cau": [3, 5], "anh": "sep-khoanh-tay.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.5, 0.3], "zoom": [1.0, 1.2] },
+    { "hoi": 5, "cau": [1, 4], "anh": "minh-hoang.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.35, 0.65], "zoom": [1.0, 1.25], "chu": "BIẾN CỐ 3: BỊ TỐ CÁO VÌ… CƯỜI" },
+    { "hoi": 5, "cau": [5, 6], "anh": "thanh-tra-bang.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.5, 0.4], "zoom": [1.0, 1.2] },
+    { "hoi": 6, "cau": [1, 4], "anh": "thanh-tra-lo-mat.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.3, 0.35], "zoom": [1.05, 1.3], "chu": "QUAY XE: CHỊ GÁI LÀ TRƯỞNG BAN LUẬT KỲ QUẶC" },
+    { "hoi": 7, "cau": [1, 4], "anh": "ky-hop-dong.png", "vung": [0, 0, 1, 0.87], "mode": "cover", "tam": [0.5, 0.55], "zoom": [1.0, 1.25], "chu": "THĂNG CHỨC — NHƯNG CÓ ĐIỀU KHOẢN" },
+    { "hoi": 8, "cau": [1, 4], "anh": "minh-bang-nhan-vat.png", "vung": [0, 0, 1, 0.76], "mode": "cover", "tam": [0.5, 0.45], "zoom": [1.0, 1.2], "chu": "CƯỜI SAU 9 GIỜ = KPI" }
+  ],
+  "sfx": [
+    { "khi": "dau", "loai": "boom" },
+    { "khi": "moi-canh", "loai": "whoosh" },
+    { "khi": "hoi-3", "loai": "ding" },
+    { "khi": "hoi-6", "loai": "scratch" },
+    { "khi": "hoi-7", "loai": "ding" }
+  ]
+}
